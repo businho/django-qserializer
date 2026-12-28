@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=7",
+    "pytest-django>=4.11",
+    "pytest-ruff>=0.6",
+    # Pinned, because a new release of ruff can bring new rules.
+    "ruff==0.17.8",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "django_qserializer.tests.testapp.settings"
+addopts = "--nomigrations --cov=django_qserializer --cov-report term --ruff"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Explicit, because the default rules change between releases of ruff.
+select = ["E", "F", "W", "I"]
